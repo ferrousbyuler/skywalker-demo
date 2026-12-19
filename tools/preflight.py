@@ -58,7 +58,11 @@ def _freshness(repo: Path, artifact: Path, sources: list[Path]) -> Check:
 
 
 def run_checks(repo: Path) -> list[Check]:
-    py_sources = sorted(repo.glob("pipeline/*.py")) + sorted(repo.glob("tools/*.py"))
+    py_sources = (
+        sorted(repo.glob("pipeline/*.py"))
+        + sorted(repo.glob("tools/*.py"))
+        + sorted(repo.glob("examples/author-ops/*.py"))
+    )
     checks = [
         _cli_version("graphify", "--version"),
         _cli_version("code-review-graph", "--version"),

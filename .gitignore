@@ -17,6 +17,7 @@ __pycache__/
 .env
 *.env
 quarantine/
+examples/author-ops/out/
 
 # Editors / OS
 .DS_Store

@@ -11,6 +11,20 @@ state lives in a markdown file, a preflight verifies inputs before work
 starts, an output guard decides "done" (a zero exit code does not), and
 failed output is quarantined — never deleted, never overwritten.
 
+## Flagship use case: author ops
+
+**[examples/author-ops/](examples/author-ops/)** — operations and
+continuity for serial/indie authors, the layer nobody sells them:
+platforms sell distribution, AI tools sell generation, and the author is
+left running advance-chapter tiers, a release calendar, perk obligations,
+and a continuity bible from memory. The demo runs a release day end to
+end: markdown state holds the tier promises, preflight verifies every
+advance tier is exactly its promised offset ahead of the free chapter,
+packets are built per platform, and the guard passes only if every
+platform carries the exact chapter it was promised. Drift stops the run
+with the gap named, before anything is packaged. No AI writing, no real
+posting, no credentials — packets are local files.
+
 ## The Skywalker Stack
 
 | Tool | Role in the stack | Install |
@@ -66,6 +80,10 @@ python tools/preflight.py
 
 - `pipeline/` — the sample workflow (models, markdown store, runner with
   preflight/guard/quarantine, CLI), with tests in `tests/`.
+- `examples/author-ops/` — the flagship use case: a serial author's
+  release run (tier-offset invariant, per-platform packets, guard,
+  quarantine) over fictional sample data, with its own spec and change
+  under `openspec/`.
 - `openspec/` — one real spec (`publish-checklist`) and one example change
   showing the propose → apply → archive shape.
 - `graphify-out/` — committed Graphify output, so the map is visible on
