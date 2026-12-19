@@ -1,0 +1,1 @@
+{"mcpServers":{"code-review-graph":{"args":["serve"],"command":"code-review-graph","comment":"Local tree-sitter code graph over MCP: blast radius, detect-changes, impact. Build the graph first with `code-review-graph build`; .code-review-graph/ is gitignored (binary SQLite, rebuilt locally)."}}}
