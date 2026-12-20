@@ -1,6 +1,7 @@
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
@@ -31,6 +32,16 @@ class PreflightTests(unittest.TestCase):
         check = preflight._package_version("jedi")
         self.assertEqual(check.name, "jedi")
         self.assertIsInstance(check.ok, bool)
+
+    def test_ael_check_skips_when_absent(self):
+        # Optional layer: no ael on PATH must SKIP, never FAIL, so
+        # clones without AEL keep working.
+        with unittest.mock.patch.object(
+            preflight.shutil, "which", return_value=None
+        ):
+            check = preflight._ael_check(Path("."))
+        self.assertTrue(check.ok)
+        self.assertTrue(check.skipped)
 
 
 if __name__ == "__main__":

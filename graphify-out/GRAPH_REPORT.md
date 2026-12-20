@@ -1,17 +1,17 @@
-# Graph Report - skywalker-stack-demo  (2026-12-19)
+# Graph Report - skywalker-stack-demo  (2026-12-20)
 
 ## Corpus Check
-- 38 files · ~8,508 words
+- 38 files · ~8,866 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 2 file(s) not represented in the graph (top: (none) 2)
+- Unclassified: 6 file(s) not represented in the graph (top: (none) 3, .lock 1, .k 1)
 
 ## Summary
-- 252 nodes · 355 edges · 29 communities (20 shown, 9 thin omitted)
+- 256 nodes · 364 edges · 29 communities (20 shown, 9 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 7 edges (avg confidence: 0.94)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ec6d9d6d`
+- Built from commit: `912d84c1`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -32,7 +32,7 @@
 - change-proposal.md
 - Design: quarantine report
 - Add a quarantine report
-- PreflightTests
+- test_author_ops.py
 - report.md
 - state.md
 - tasks.md
@@ -49,14 +49,14 @@
 ## God Nodes (most connected - your core abstractions)
 1. `ChecklistItem` - 17 edges
 2. `run_checklist()` - 13 edges
-3. `run_release()` - 11 edges
-4. `AuthorOpsTests` - 11 edges
+3. `AuthorOpsTests` - 11 edges
+4. `run_release()` - 11 edges
 5. `preflight()` - 9 edges
-6. `parse_state()` - 8 edges
+6. `run_checks()` - 8 edges
 7. `preflight()` - 8 edges
-8. `AuthorState` - 7 edges
-9. `build_packets()` - 7 edges
-10. `run_checks()` - 7 edges
+8. `parse_state()` - 8 edges
+9. `_ael_check()` - 7 edges
+10. `skywalker-demo — the Skywalker Stack, working` - 7 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `StoreTests` --uses--> `ChecklistItem`  [INFERRED]
@@ -80,7 +80,7 @@ Cohesion: 0.10
 Nodes (12): ChecklistItem, RunReport, evaluate_guard(), preflight(), quarantine(), run_checklist(), load_state(), parse_state() (+4 more)
 
 ### Community 1 - "release.py"
-Cohesion: 0.17
+Cohesion: 0.18
 Nodes (13): AuthorState, build_packets(), CalendarRow, chapter_path(), evaluate_guard(), load_state(), main(), parse_state() (+5 more)
 
 ### Community 2 - "Requirements"
@@ -88,12 +88,12 @@ Cohesion: 0.14
 Nodes (13): publish-checklist Specification, Purpose, Requirement: Markdown state is the record, Requirement: Preflight before work, Requirement: Quarantine, never delete, Requirement: The output guard defines done, Requirements, Scenario: Failed output is quarantined with reasons (+5 more)
 
 ### Community 3 - "jedi_lookup.py"
-Cohesion: 0.16
+Cohesion: 0.26
 Nodes (4): main(), find_symbol(), lookup(), main()
 
 ### Community 4 - "preflight.py"
 Cohesion: 0.27
-Nodes (6): Check, _cli_version(), _freshness(), main(), _package_version(), run_checks()
+Nodes (7): _ael_check(), Check, _cli_version(), _freshness(), main(), _package_version(), run_checks()
 
 ### Community 5 - "Runbook: publish checklist"
 Cohesion: 0.29
@@ -161,14 +161,12 @@ Nodes (4): Impact, Stub Volume 1 for the Kindle release, What Changes, Why
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `AuthorOpsTests` connect `AuthorOpsTests` to `jedi_lookup.py`?**
+- **Why does `AuthorOpsTests` connect `AuthorOpsTests` to `test_author_ops.py`?**
   _High betweenness centrality (0.035) - this node is a cross-community bridge._
 - **Are the 6 inferred relationships involving `ChecklistItem` (e.g. with `evaluate_guard()` and `preflight()`) actually correct?**
   _`ChecklistItem` has 6 INFERRED edges - model-reasoned connections that need verification._
 - **Should `ChecklistItem` be split into smaller, more focused modules?**
-  _Cohesion score 0.09988385598141696 - nodes in this community are weakly interconnected._
-- **Why does `PreflightTests` connect `PreflightTests` to `jedi_lookup.py`?**
-  _High betweenness centrality (0.015) - this node is a cross-community bridge._
+  _Cohesion score 0.09513742071881606 - nodes in this community are weakly interconnected._
 - **Should `Requirements` be split into smaller, more focused modules?**
   _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
 - **Should `Continuity bible — The Glass Meridian` be split into smaller, more focused modules?**

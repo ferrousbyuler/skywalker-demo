@@ -4,7 +4,7 @@ A working demo of a repo-based AI agent workflow for small teams and creators:
 markdown state, issues as memory, secure credentials, runbooks, and a clean
 handoff — plus the **Skywalker Stack**, four tools that keep agents oriented
 in a codebase instead of grepping blindly and re-explaining the same task to
-every fresh session.
+every fresh session, and one optional fifth layer on trial.
 
 The sample workflow in `pipeline/` is a real, tested publish-checklist tool:
 state lives in a markdown file, a preflight verifies inputs before work
@@ -33,6 +33,7 @@ posting, no credentials — packets are local files.
 | [OpenSpec](https://github.com/Fission-AI/OpenSpec) | Spec-driven development. `openspec/specs/` is current behavior; each change is a proposal + delta specs + design + tasks, folded in on archive. The truth. | `npm install -g @fission-ai/openspec` |
 | [CodeReviewGraph](https://github.com/tirth8205/code-review-graph) | Local tree-sitter code graph served over MCP. Blast radius, detect-changes, and impact analysis so review context is scoped, not guessed. The scope. | `pip install code-review-graph` |
 | [Jedi](https://github.com/davidhalter/jedi) | Deterministic Python symbol resolution: definitions, references, refactoring APIs. Exact answers for Python symbols. The precision layer. | `pip install jedi` |
+| [AEL](https://github.com/0xff-ai/ael) *(optional, on trial)* | Machine-checked invariants bound to code and tests: `.ael/` declares what must stay true, `ael check` fails on drift — a renamed guard test, a forbidden import, a broken anchor. The law. | `npm install -g @0xff-ai/ael` |
 
 How the layers fit the workflow:
 
@@ -46,6 +47,12 @@ How the layers fit the workflow:
 - **Graphs are the map and the scope.** Graphify answers "how does this
   connect?"; CodeReviewGraph answers "what does this change touch?"; Jedi
   answers "where exactly is this Python symbol defined and used?"
+- **Invariants are the law (optional).** OpenSpec states behavior in prose
+  an agent can drift from; `.ael/` binds the author-ops invariants
+  (tier offset, guard-before-done, quarantine, prose untouched) to the
+  tests that uphold them, and `ael check` fails when a binding breaks.
+  Trial layer: delete `.ael/` and nothing else changes — preflight
+  reports SKIP when `ael` is not installed.
 - **Credentials are never hardcoded.** Secrets are fetched at startup from a
   secrets manager, never pasted into prompts, chats, or files.
   See `docs/credential-setup.md`.
@@ -74,6 +81,10 @@ python tools/jedi_lookup.py pipeline/runner.py run_checklist --references
 # 5. Validate specs and run the stack preflight
 openspec validate --all
 python tools/preflight.py
+
+# 6. Optional trial layer: machine-checked invariants
+npm install -g @0xff-ai/ael
+ael check
 ```
 
 ## What's in this repo
@@ -86,6 +97,10 @@ python tools/preflight.py
   under `openspec/`.
 - `openspec/` — one real spec (`publish-checklist`) and one example change
   showing the propose → apply → archive shape.
+- `.ael/` — optional trial layer: the author-ops invariants as typed,
+  machine-checked bindings to their tests, plus a forbidden-dependency
+  rule (`pipeline` never imports `tools`). `ael check` enforces them;
+  everything works without it.
 - `graphify-out/` — committed Graphify output, so the map is visible on
   GitHub without running anything. Rebuild after large refactors.
 - `tools/preflight.py` — verifies each stack tool is installed, reports

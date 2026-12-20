@@ -1,0 +1,59 @@
+{
+  "entities": {
+    "invariant.guard_defines_posted": {
+      "verifier_symbols": {
+        "tests::test_author_ops::AuthorOpsTests::test_guard_catches_wrong_chapter_and_quarantines": {
+          "file": "tests/test_author_ops.py",
+          "signature_hash": "5c71c7bcd562381eca9b1c2293afb106b1fd90ad676a891ea2d6b08ec723dc33",
+          "body_hash": "315816ea3684d1d9fd01ff5ade797b344e47d940a4decf1fc93a31f7890a15f0"
+        }
+      }
+    },
+    "invariant.prose_untouched": {
+      "verifier_files": {
+        "examples/author-ops/state.md": {
+          "content_hash": "5c36c7aa695b1d56894183c7cc3a47c0ed15d20ce7f1c5dc25a700f8650cb58d"
+        }
+      }
+    },
+    "invariant.quarantine_never_delete": {
+      "verifier_symbols": {
+        "tests::test_author_ops::AuthorOpsTests::test_guard_catches_wrong_chapter_and_quarantines": {
+          "file": "tests/test_author_ops.py",
+          "signature_hash": "5c71c7bcd562381eca9b1c2293afb106b1fd90ad676a891ea2d6b08ec723dc33",
+          "body_hash": "315816ea3684d1d9fd01ff5ade797b344e47d940a4decf1fc93a31f7890a15f0"
+        }
+      }
+    },
+    "invariant.tier_offset_invariant": {
+      "verifier_symbols": {
+        "tests::test_author_ops::AuthorOpsTests::test_offset_drift_stops_preflight": {
+          "file": "tests/test_author_ops.py",
+          "signature_hash": "d8c5d59c014edcc3a28177bc167cd4ffca7126c5df0e5e49a8ed93fd5b237d65",
+          "body_hash": "0fb484bea5056647802447cb31baf32ac74e413c4ae13c888563415b20bdfc2f"
+        },
+        "tests::test_author_ops::AuthorOpsTests::test_release_packages_every_platform_at_promised_offset": {
+          "file": "tests/test_author_ops.py",
+          "signature_hash": "c1a078285cfff673d7918dbfb62a350afe77d6dca12f974b8066044fda07315d",
+          "body_hash": "90538e8dc4ca669f9c1a949a7bb5e79aafe3c0ead42071efc749660fecb3f381"
+        }
+      }
+    },
+    "component.pipeline": {
+      "signatures": {
+        "pipeline::runner::evaluate_guard": {
+          "file": "pipeline/runner.py",
+          "signature_hash": "46ad6fc8361b29958291ba841d4a210771f235c8c850a8f681279f973ce634b7"
+        },
+        "pipeline::runner::preflight": {
+          "file": "pipeline/runner.py",
+          "signature_hash": "319c53ad8c863e39df53c3673dfced887b42965b4c12feee575fe85af0b3ce60"
+        },
+        "pipeline::runner::quarantine": {
+          "file": "pipeline/runner.py",
+          "signature_hash": "a176c799dae84413ad41c2912e830210ca0e09371ebd3c4c1d980fd191da7785"
+        }
+      }
+    }
+  }
+}

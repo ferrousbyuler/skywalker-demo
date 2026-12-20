@@ -26,6 +26,12 @@ build/test/verify commands, hard rules, pointers. Review it like code.
   `WHEN <condition>, THE SYSTEM SHALL <behavior>.` Quote the requirement in a
   comment at the implementation hook; the check enforces it, the comment
   points at it.
+- **AEL for invariants (optional trial layer).** `.ael/` binds the
+  author-ops invariants to their tests and forbids `pipeline` importing
+  `tools`. If `ael` is installed, `ael check` must pass before commit;
+  if it is not, preflight SKIPs it and nothing else changes. Changing
+  `.ael/` is changing the contract — flag it for human review, then
+  re-run `ael lock`.
 
 ## Rules that must not slip
 

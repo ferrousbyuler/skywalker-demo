@@ -24,6 +24,7 @@ class Check:
     name: str
     ok: bool
     detail: str
+    skipped: bool = False
 
 
 def _cli_version(binary: str, *args: str) -> Check:
@@ -57,6 +58,28 @@ def _freshness(repo: Path, artifact: Path, sources: list[Path]) -> Check:
     return Check(str(artifact), fresh, "fresh" if fresh else "stale — rebuild required")
 
 
+def _ael_check(repo: Path) -> Check:
+    """Optional AEL layer: SKIP when ael is absent, enforce when present.
+
+    Clones without AEL must not break; clones with it get the
+    machine-checked invariants in .ael/ verified like everything else.
+    """
+    path = shutil.which("ael")
+    if path is None:
+        return Check("ael check (optional)", True,
+                     "ael not on PATH — optional layer skipped", skipped=True)
+    try:
+        proc = subprocess.run(
+            [path, "check"], cwd=repo, capture_output=True, text=True,
+            timeout=120, check=False,
+        )
+        first = (proc.stdout or proc.stderr).strip().splitlines()
+        detail = first[0] if first else f"exit {proc.returncode}, no output"
+        return Check("ael check (optional)", proc.returncode == 0, detail)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        return Check("ael check (optional)", False, str(exc))
+
+
 def run_checks(repo: Path) -> list[Check]:
     py_sources = (
         sorted(repo.glob("pipeline/*.py"))
@@ -75,6 +98,7 @@ def run_checks(repo: Path) -> list[Check]:
             any((repo / "openspec" / "specs").glob("*/spec.md")),
             "spec present" if any((repo / "openspec" / "specs").glob("*/spec.md")) else "no spec",
         ),
+        _ael_check(repo),
     ]
     return checks
 
@@ -91,7 +115,8 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({"passed": passed, "checks": [asdict(c) for c in checks]}, indent=2))
     else:
         for check in checks:
-            print(f"{'PASS' if check.ok else 'FAIL'}  {check.name}: {check.detail}")
+            label = "SKIP" if check.skipped else ("PASS" if check.ok else "FAIL")
+            print(f"{label}  {check.name}: {check.detail}")
         print("preflight:", "PASS" if passed else "FAIL")
     return 0 if passed else 1
 
